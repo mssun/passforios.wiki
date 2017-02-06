@@ -1,0 +1,40 @@
+# Usage:
+
+## Generate PGP Key
+
+```
+$ gpg --gen-key
+$ gpg --list-secret-keys
+/Users/mssun/.gnupg/secring.gpg
+-------------------------------
+sec   2048R/D4763C61 2017-02-06
+uid                  Bob Sun (Pass) (Test pass for iOS) <bob@mssun.me>
+ssb   2048R/A3106936 2017-02-06
+$ gpg --export-secret-keys -a D4763C61 > key.gpg
+```
+
+## Upload to a temporary server
+
+```
+$ scp key.gpg linux1:www
+$ wget https://.../key.gpg    # make sure the key can be accessed by https connection
+```
+
+## Use `pass`
+
+```
+$ pass init "D4763C61"
+$ pass git init
+$ pass git add remote origin git@github.com:mssun/D4763C61.git    # create the git repository first
+$ pass generate -n spotify.com 20
+$ pass ls
+$ pass show spotify.com
+$ pass edit spotify.com
+$ pass push
+```
+
+## Use pass for iOS
+
+- set Git repository (URL, username, authentication method)
+- set PGP key (URL, passphrase) (remember to remove the key from the server)
+- pull down to sync password with the remote git
