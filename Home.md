@@ -1,4 +1,4 @@
-# Usage:
+# Usage
 
 ## Generate PGP Key
 
