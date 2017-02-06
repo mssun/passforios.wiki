@@ -1,6 +1,6 @@
 # Usage
 
-## Generate PGP Key
+## Generate a PGP Key
 
 ```
 $ gpg --gen-key
@@ -11,13 +11,6 @@ sec   2048R/D4763C61 2017-02-06
 uid                  Bob Sun (Pass) (Test pass for iOS) <bob@mssun.me>
 ssb   2048R/A3106936 2017-02-06
 $ gpg --export-secret-keys -a D4763C61 > key.gpg
-```
-
-## Upload the PGP key to a temporary server
-
-```
-$ scp key.gpg linux1:www
-$ wget https://.../key.gpg    # make sure the key can be accessed by https connection
 ```
 
 ## Use `pass`
@@ -31,6 +24,13 @@ $ pass ls
 $ pass show spotify.com
 $ pass edit spotify.com
 $ pass push
+```
+
+## Upload the PGP key to a temporary server
+
+```
+$ scp key.gpg linux1:www
+$ wget https://.../key.gpg    # make sure the key can be accessed by https connection
 ```
 
 ## Use pass for iOS
