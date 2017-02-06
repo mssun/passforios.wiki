@@ -13,7 +13,7 @@ ssb   2048R/A3106936 2017-02-06
 $ gpg --export-secret-keys -a D4763C61 > key.gpg
 ```
 
-## Upload to a temporary server
+## Upload the PGP key to a temporary server
 
 ```
 $ scp key.gpg linux1:www
