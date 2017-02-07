@@ -18,12 +18,14 @@ $ gpg --export-secret-keys -a D4763C61 > key.gpg
 ```
 $ pass init "D4763C61"
 $ pass git init
-$ pass git add remote origin git@github.com:mssun/D4763C61.git    # create the git repository first
+$ pass git remote add origin git@github.com:mssun/D4763C61.git    # create the git repository first
 $ pass generate -n spotify.com 20
 $ pass ls
 $ pass show spotify.com
 $ pass edit spotify.com
-$ pass push
+$ pass git push --set-upstream origin master
+$ pass git status
+$ pass git pull
 ```
 
 ## Upload the PGP key to a temporary server
