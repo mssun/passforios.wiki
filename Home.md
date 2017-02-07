@@ -28,6 +28,11 @@ $ pass git status
 $ pass git pull
 ```
 
+For more usage, please refer to Password Store homepage: [https://www.passwordstore.org](https://www.passwordstore.org) or
+```
+$ man pass
+```
+
 ## Upload the PGP key to a temporary server
 
 ```
