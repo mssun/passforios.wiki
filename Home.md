@@ -10,7 +10,8 @@ $ gpg --list-secret-keys
 sec   2048R/D4763C61 2017-02-06
 uid                  Bob Sun (Pass) (Test pass for iOS) <bob@mssun.me>
 ssb   2048R/A3106936 2017-02-06
-$ gpg --export-secret-keys -a D4763C61 > key.gpg
+$ gpg --export -a D4763C61 > key.pub
+$ gpg --export-secret-keys -a D4763C61 > key
 ```
 
 ## Use `pass`
@@ -36,8 +37,9 @@ $ man pass
 ## Upload the PGP key to a temporary server
 
 ```
-$ scp key.gpg linux1:www
-$ wget https://.../key.gpg    # make sure the key can be accessed by https connection
+$ scp key.pub key linux1:www/
+$ wget https://.../key    # make sure the key can be accessed by https connection
+$ wget https://.../key.pub
 ```
 
 ## Use pass for iOS
