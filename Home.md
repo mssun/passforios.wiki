@@ -10,8 +10,6 @@ $ gpg --list-secret-keys
 sec   2048R/D4763C61 2017-02-06
 uid                  Bob Sun (Pass) (Test pass for iOS) <bob@mssun.me>
 ssb   2048R/A3106936 2017-02-06
-$ gpg --export -a D4763C61 > key.pub
-$ gpg --export-secret-keys -a D4763C61 > key
 ```
 
 ## Use `pass`
@@ -34,12 +32,21 @@ For more usage, please refer to Password Store homepage: [https://www.passwordst
 $ man pass
 ```
 
-## Upload the PGP key to a temporary server
+## Upload the PGP key to a temporary server or copy the ASCII-armor format
 
 ```
+$ gpg --export -a D4763C61 > key.pub
+$ gpg --export-secret-keys -a D4763C61 > key
 $ scp key.pub key linux1:www/
 $ wget https://.../key    # make sure the key can be accessed by https connection
 $ wget https://.../key.pub
+```
+
+or you can copy ASCII-armor encrypted key format to the app
+
+```
+$ gpg --export -a D4763C61               # copy to the app
+$ gpg --export-secret-keys -a D4763C61   # copy to the app
 ```
 
 ## Use pass for iOS
