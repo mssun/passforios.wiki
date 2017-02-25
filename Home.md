@@ -53,7 +53,7 @@ $ gpg --export-secret-keys -a D4763C61   # copy to the app
 ```
 ### Use iTunes file sharing to upload
 
-You can also use iTunes file sharing to upload your gpg keys named `gpg_key.pub` and `gpg_key` or ssh keys named `ssh_key.pub` and `ssh_key`.
+You can also use iTunes file sharing function to upload your gpg keys with names `gpg_key.pub` and `gpg_key` to the document root directory. The app will automatically use the keys for encryption and decryption.
 
 ## Use pass for iOS
 
