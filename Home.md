@@ -49,6 +49,8 @@ $ gpg --export -a D4763C61               # copy to the app
 $ gpg --export-secret-keys -a D4763C61   # copy to the app
 ```
 
+or use iTunes file sharing to upload your gpg keys named `gpg_key.pub` and `gpg_key` or ssh keys named `ssh_key.pub` and `ssh_key`.
+
 ## Use pass for iOS
 
 - set Git repository (URL, username, authentication method)
