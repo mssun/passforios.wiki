@@ -32,7 +32,9 @@ For more usage, please refer to Password Store homepage: [https://www.passwordst
 $ man pass
 ```
 
-## Upload the PGP key to a temporary server or copy the ASCII-armor format
+## Upload the PGP key
+
+### Download from a temporary server
 
 ```
 $ gpg --export -a D4763C61 > key.pub
@@ -42,14 +44,16 @@ $ wget https://.../key    # make sure the key can be accessed by https connectio
 $ wget https://.../key.pub
 ```
 
-or you can copy ASCII-armor encrypted key format to the app
+###  Copy the ASCII-armor format
+You can also copy ASCII-armor encrypted key format to the app.
 
 ```
 $ gpg --export -a D4763C61               # copy to the app
 $ gpg --export-secret-keys -a D4763C61   # copy to the app
 ```
+### Use iTunes file sharing to upload
 
-or use iTunes file sharing to upload your gpg keys named `gpg_key.pub` and `gpg_key` or ssh keys named `ssh_key.pub` and `ssh_key`.
+You can also use iTunes file sharing to upload your gpg keys named `gpg_key.pub` and `gpg_key` or ssh keys named `ssh_key.pub` and `ssh_key`.
 
 ## Use pass for iOS
 
