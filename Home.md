@@ -58,5 +58,15 @@ You can also use iTunes file sharing function to upload your gpg keys with names
 ## Use pass for iOS
 
 - set Git repository (URL, username, authentication), note that the valid SSH URL should be `ssh://server:port/url/to/repository.git` (`ssh://github.com:22/mssun/pass.git`) and the username is put in the next field under URL (e.g., git), only SSH key authentication is supported for SSH URL
+  - HTTPS URL example:
+    - URL: https://gitlab.com/passforios-demo/demo.git
+    - Username: passforios-demo
+    - Authentication Method: Password
+  - SSH URL example:
+    - URL: ssh://git@gitlab.com/passforios-demo/demo.git (original is git@gitlab.com:passforios-demo/demo.git)
+      - remember to include username in the url
+      - remember to change ":" to "/"
+    - Username: git
+    - Authentication Method: SSH Keys
 - set PGP key (URL, passphrase) (remember to remove the key from the server)
 - pull down to sync password with the remote git
