@@ -27,15 +27,15 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 ## Setting up password repository
 
 ### HTTPS URL example
-- Git repository URL: https://gitlab.com/passforios-demo/demo.git
-- Username: passforios-demo
+- Git repository URL: `https://gitlab.com/passforios-demo/demo.git`
+- Username: `passforios-demo`
 - Supported authentication Method: Password, SSH Keys
 
 ### SSH URL example
-- Git repository URL: ssh://git@gitlab.com/passforios-demo/demo.git (original is git@gitlab.com:passforios-demo/demo.git)
+- Git repository URL: `ssh://git@gitlab.com/passforios-demo/demo.git` (original is `git@gitlab.com:passforios-demo/demo.git`)
   - remember to include username in the url
   - remember to change ":" to "/"
-- Username: git
+- Username: `git`
 - Supported authentication Method: SSH Keys
 
 The valid SSH URL should be `ssh://server:port/url/to/repository.git` (`ssh://github.com:22/mssun/pass.git`) and the username should be put in the next field under URL (e.g., git).
