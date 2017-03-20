@@ -1,72 +1,109 @@
-# Usage
+***
+Welcome to the Pass for iOS wiki! 
+***
 
-## Generate a PGP Key
+***Table of Contents***
 
-```
-$ gpg --gen-key
-$ gpg --list-secret-keys
-/Users/mssun/.gnupg/secring.gpg
--------------------------------
-sec   2048R/D4763C61 2017-02-06
-uid                  Bob Sun (Pass) (Test pass for iOS) <bob@mssun.me>
-ssb   2048R/A3106936 2017-02-06
-```
+- [Quick-start guide for Pass for iOS](#quick-start-guide-for-pass-for-ios)
+  * [Setting up password repository](#setting-up-password-repository)
+    + [HTTPS URL example](#https-url-example)
+    + [SSH URL example](#ssh-url-example)
+  * [Setting up PGP key](#setting-up-pgp-key)
+    + [Downloading from URL](#downloading-from-url)
+    + [Importing ASCII-armor encrypted key](#importing-ascii-armor-encrypted-key)
+    + [Using keys uploaded via iTunes file sharing](#using-keys-uploaded-via-itunes-file-sharing)
+  * [Synchronizing your password store](#synchronizing-your-password-store)
+- [Two-factor authentication support](#two-factor-authentication-support)
+  * [Time-based One-time password (TOTP)](#time-based-one-time-password--totp-)
+  * [HMAC-based one-time password (HOTP)](#hmac-based-one-time-password--hotp-)
+  * [Inserting new TOTP/HOTP entries](#inserting-new-totp-hotp-entries)
 
-## Use `pass`
+<hr>
 
-```
-$ pass init "D4763C61"
-$ pass git init
-$ pass git remote add origin git@github.com:mssun/D4763C61.git    # create the git repository first
-$ pass generate -n spotify.com 20
-$ pass ls
-$ pass show spotify.com
-$ pass edit spotify.com
-$ pass git push --set-upstream origin master
-$ pass git status
-$ pass git pull
-```
+# Quick-start guide for Pass for iOS
 
-For more usage, please refer to Password Store homepage: [https://www.passwordstore.org](https://www.passwordstore.org) or
-```
-$ man pass
-```
+Before using Pass for iOS, please make sure that you have your "password store" set up properly. To set up your "password store", please refer to the official [Password Store homepage](https://www.passwordstore.org), or our [Quick-start guide for pass](https://github.com/mssun/passforios/wiki/Quick-start-guide-for-pass).
 
-## Upload the PGP key
+## Setting up password repository
 
-### Download from a temporary server
+### HTTPS URL example
+- Git repository URL: https://gitlab.com/passforios-demo/demo.git
+- Username: passforios-demo
+- Supported authentication Method: Password, SSH Keys
+
+### SSH URL example
+- Git repository URL: ssh://git@gitlab.com/passforios-demo/demo.git (original is git@gitlab.com:passforios-demo/demo.git)
+  - remember to include username in the url
+  - remember to change ":" to "/"
+- Username: git
+- Supported authentication Method: SSH Keys
+
+The valid SSH URL should be `ssh://server:port/url/to/repository.git` (`ssh://github.com:22/mssun/pass.git`) and the username should be put in the next field under URL (e.g., git).
+
+## Setting up PGP key 
+
+There are various ways to set up PGP keys.
+
+### Downloading from URL
+
+First, upload your keys to a temporary server. Make sure the uploaded key can be accessed by https connection (e.g., test via `wget`). Then, fill in URLs for your public and private keys, tap "Save" and fill in your passphrase. Finally, remember to remove the key from the server. Here goes one quick example:
 
 ```
 $ gpg --export -a D4763C61 > key.pub
 $ gpg --export-secret-keys -a D4763C61 > key
-$ scp key.pub key linux1:www/
-$ wget https://.../key    # make sure the key can be accessed by https connection
-$ wget https://.../key.pub
+$ scp key.pub key yourtemporaryserver
+$ wget https://...yourtemporaryserver.../key    # make sure the key can be accessed by https connection
+$ wget https://...yourtemporaryserver.../key.pub
 ```
 
-###  Copy the ASCII-armor format
-You can also copy ASCII-armor encrypted key format to the app.
+### Importing ASCII-armor encrypted key
+
+Adding PGP key in ASCII armored format is supported. Just copy and paste. Here are some example codes to generate the ASCII-armored key.
 
 ```
 $ gpg --export -a D4763C61               # copy to the app
 $ gpg --export-secret-keys -a D4763C61   # copy to the app
 ```
-### Use iTunes file sharing to upload
 
-You can also use iTunes file sharing function to upload your gpg keys with names `gpg_key.pub` and `gpg_key` to the document root directory. The app will automatically use the keys for encryption and decryption.
+### Using keys uploaded via iTunes file sharing
 
-## Use pass for iOS
+You may also use iTunes file sharing function to upload your keys with names `gpg_key.pub` and `gpg_key` to the document root directory. The app will automatically use the keys for encryption and decryption.
 
-- set Git repository (URL, username, authentication), note that the valid SSH URL should be `ssh://server:port/url/to/repository.git` (`ssh://github.com:22/mssun/pass.git`) and the username is put in the next field under URL (e.g., git), only SSH key authentication is supported for SSH URL
-  - HTTPS URL example:
-    - URL: https://gitlab.com/passforios-demo/demo.git
-    - Username: passforios-demo
-    - Authentication Method: Password
-  - SSH URL example:
-    - URL: ssh://git@gitlab.com/passforios-demo/demo.git (original is git@gitlab.com:passforios-demo/demo.git)
-      - remember to include username in the url
-      - remember to change ":" to "/"
-    - Username: git
-    - Authentication Method: SSH Keys
-- set PGP key (URL, passphrase) (remember to remove the key from the server)
-- pull down to sync password with the remote git
+## Synchronizing your password store
+
+Go to the "Passwords" tab in Pass for iOS, pull down to sync your passwords with the remote git (`git pull`).
+
+# Two-factor authentication support
+
+Pass for iOS provides support for Time-based One-time password (TOTP) and HMAC-based one-time password (HOTP). It is compatible with password entries (files) generated by [pass-otp](https://github.com/tadfisher/pass-otp), a pass extension for managing one-time-password (OTP) tokens. Pass for iOS generates TOTP/HOTP for a password entry if all related fields are found.
+
+## Time-based One-time password (TOTP)
+
+To generate one-time passwords for TOTP tokens, the password entry should contains fields `otp_secret` and `otp_type`. And the value for `otp_type` should be `totp` (case insensitive). An example (decrypted) TOTP password entry is as follows. 
+
+```
+otp_secret: AAAAAAAAAAAAAAAAAAAAA
+otp_type: totp
+otp_algorithm: sha1
+otp_period: 30
+otp_digits: 6
+```
+
+These five lines could be in any order. It is ok if there are other none-related lines. Fields `otp_algorithm` (case insensitive), `otp_period`, and `otp_digits` are optional. Their default values are `sha1`, `30` (seconds), and `6` (digits), respectively.
+
+## HMAC-based one-time password (HOTP)
+
+To generate one-time passwords for HOTP tokens, the password entry should contains fields `otp_secret`, `otp_counter`, and `otp_type`. And the value for `otp_type` should be `htop`, in lower case. An example (decrypted) HOTP password entry is as follows. 
+
+```
+otp_secret: AAAAAAAAAAAAAAAAAAAAA
+otp_type: hotp
+otp_counter: 1
+otp_digits: 6
+```
+
+These lines could be in any order. It is ok if there are other none-related lines. Fields `otp_algorithm` (case insensitive) and `otp_digits` are optional. Their default values are `sha1` and `6` (digits), respectively. (For a new HTOP password, if you do not know `otp_counter`, it is probably `1`.)
+
+## Inserting new TOTP/HOTP entries
+
+Currently, to insert a new TOTP/HOTP entry via Pass for iOS, user have to manually type all mandatory fields. A better UI is on its way (e.g., inserting entries by scanning QR codes), stay tuned. :-)
