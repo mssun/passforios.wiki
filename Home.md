@@ -79,7 +79,7 @@ Pass for iOS provides support for Time-based One-time password (TOTP) and HMAC-b
 
 ## Time-based One-time password (TOTP)
 
-To generate one-time passwords for TOTP tokens, the password entry should contains fields `otp_secret` and `otp_type`. And the value for `otp_type` should be `totp` (case insensitive). An example (decrypted) TOTP password entry is as follows. 
+To generate one-time passwords for TOTP tokens, the password entry should contain fields `otp_secret` and `otp_type`. And the value for `otp_type` should be `totp` (case insensitive). An example (decrypted) TOTP password entry is as follows. 
 
 ```
 otp_secret: AAAAAAAAAAAAAAAAAAAAA
@@ -89,11 +89,11 @@ otp_period: 30
 otp_digits: 6
 ```
 
-These five lines could be in any order. It is ok if there are other none-related lines. Fields `otp_algorithm` (case insensitive), `otp_period`, and `otp_digits` are optional. Their default values are `sha1`, `30` (seconds), and `6` (digits), respectively.
+These lines could be in any order. It is ok if there are other none-related lines. Fields `otp_algorithm` (case insensitive), `otp_period`, and `otp_digits` are optional. Their default values are `sha1`, `30` (seconds), and `6` (digits), respectively.
 
 ## HMAC-based one-time password (HOTP)
 
-To generate one-time passwords for HOTP tokens, the password entry should contains fields `otp_secret`, `otp_counter`, and `otp_type`. And the value for `otp_type` should be `htop`, in lower case. An example (decrypted) HOTP password entry is as follows. 
+To generate one-time passwords for HOTP tokens, the password entry should contain fields `otp_secret`, `otp_counter`, and `otp_type`. And the value for `otp_type` should be `htop` (case insensitive). An example (decrypted) HOTP password entry is as follows. 
 
 ```
 otp_secret: AAAAAAAAAAAAAAAAAAAAA
