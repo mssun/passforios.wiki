@@ -39,8 +39,6 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 - Username: `git`
 - Supported authentication Method: SSH Keys, Password (only for self-built Git server, but note that GitHub, GitLab, etc. don't support password authentication.)
 
-The valid SSH URL should be `ssh://server:port/url/to/repository.git` (`ssh://github.com:22/mssun/pass.git`) and the username should be put in the next field under URL (e.g., git).
-
 ## Setting up PGP key 
 
 There are various ways to set up PGP keys.
