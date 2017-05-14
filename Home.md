@@ -14,9 +14,7 @@ Welcome to the Pass for iOS wiki!
     + [Using keys uploaded via iTunes file sharing](#using-keys-uploaded-via-itunes-file-sharing)
   * [Synchronizing your password store](#synchronizing-your-password-store)
 - [Two-factor authentication support](#two-factor-authentication-support)
-  * [OTPAuth Uri [recommended]](#otpauth-uri--recommended-)
-  * [Time-based One-time password (TOTP) fields [legacy]](#time-based-one-time-password--totp--fields--legacy-)
-  * [HMAC-based one-time password (HOTP) fields [legacy]](#hmac-based-one-time-password--hotp--fields--legacy-)
+  * [OTPAuth Uri](#otpauth-uri)
   * [Inserting new TOTP/HOTP entries](#inserting-new-totp-hotp-entries)
 
 <hr>
@@ -80,40 +78,13 @@ Pass for iOS generates TOTP/HOTP for a password entry if there is enough informa
 - First, a valid OTPAuth URL (if existed) will be used to construct the OTP token.
 - If the first step failed, OTP-related fields (if any) will be used to construct the OTP token.
 
-## OTPAuth Uri [recommended]
+## OTPAuth Uri
 
 For what is a "valid OTPAuth Uri", please refer to [Key Uri Format](https://github.com/google/google-authenticator/wiki/Key-Uri-Format). Here is just a quick example:
 ```
 otpauth://totp/Example:alice@google.com?secret=JBSWY3DPEHPK3PXP&issuer=Example
 ```
 
-## Time-based One-time password (TOTP) fields [legacy]
-
-To generate one-time passwords for TOTP tokens, the password entry should contain fields `otp_secret` and `otp_type`. And the value for `otp_type` should be `totp` (case insensitive). An example (decrypted) TOTP password entry is as follows. 
-
-```
-otp_secret: AAAAAAAAAAAAAAAAAAAAA
-otp_type: totp
-otp_algorithm: sha1
-otp_period: 30
-otp_digits: 6
-```
-
-These lines could be in any order. It is ok if there are other none-related lines. Fields `otp_algorithm` (case insensitive), `otp_period`, and `otp_digits` are optional. Their default values are `sha1`, `30` (seconds), and `6` (digits), respectively.
-
-## HMAC-based one-time password (HOTP) fields [legacy]
-
-To generate one-time passwords for HOTP tokens, the password entry should contain fields `otp_secret`, `otp_counter`, and `otp_type`. And the value for `otp_type` should be `htop` (case insensitive). An example (decrypted) HOTP password entry is as follows. 
-
-```
-otp_secret: AAAAAAAAAAAAAAAAAAAAA
-otp_type: hotp
-otp_counter: 1
-otp_digits: 6
-```
-
-These lines could be in any order. It is ok if there are other none-related lines. Fields `otp_algorithm` (case insensitive) and `otp_digits` are optional. Their default values are `sha1` and `6` (digits), respectively. (For a new HTOP password, if you do not know `otp_counter`, it is probably `1`.)
-
 ## Inserting new TOTP/HOTP entries
 
-Currently, to insert a new TOTP/HOTP entry via Pass for iOS, user have to manually type a valid OTPAuth URL. A better UI is on its way (e.g., inserting entries by scanning QR codes), stay tuned. :-)
+To insert a new TOTP/HOTP entry via Pass for iOS, you could scan the QR code of OTPAuth URL or manually type the OTPAuth URL.
