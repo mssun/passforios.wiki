@@ -55,7 +55,7 @@ $ wget https://...yourtemporaryserver.../key.pub
 
 ### Importing ASCII-armor encrypted key
 
-Adding PGP key in ASCII armored format is supported. Just copy and paste. Here are some example codes to generate the ASCII-armored key.
+Adding PGP key in ASCII armored format is supported. Here are some example codes to generate the ASCII-armored key. You could just copy and paste your keys. You could also [convert your ASCII-armored keys to a single or multiple QR codes](https://github.com/yishilin14/asc-key-to-qr-code-gif), and scan them using Pass for iOS.
 
 ```
 $ gpg --export -a D4763C61               # copy to the app
