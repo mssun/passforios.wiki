@@ -8,10 +8,11 @@ Welcome to the Pass for iOS wiki!
   * [Setting up password repository](#setting-up-password-repository)
     + [HTTPS URL example](#https-url-example)
     + [SSH URL example](#ssh-url-example)
+    + [Using SSH keys uploaded via iTunes file sharing](#using-ssh-keys-uploaded-via-itunes-file-sharing)
   * [Setting up PGP key](#setting-up-pgp-key)
     + [Downloading from URL](#downloading-from-url)
     + [Importing ASCII-armor encrypted key](#importing-ascii-armor-encrypted-key)
-    + [Using keys uploaded via iTunes file sharing](#using-keys-uploaded-via-itunes-file-sharing)
+    + [Using PGP keys uploaded via iTunes file sharing](#using-pgp-keys-uploaded-via-itunes-file-sharing)
   * [Synchronizing your password store](#synchronizing-your-password-store)
 - [Two-factor authentication support](#two-factor-authentication-support)
   * [OTPAuth Uri](#otpauth-uri)
@@ -36,6 +37,10 @@ Before using Pass for iOS, please make sure that you have your "password store" 
   - remember to change ":" to "/"
 - Username: `git`
 - Supported authentication Method: SSH Keys, Password (only for self-built Git server, but note that GitHub, GitLab, etc. don't support password authentication.)
+
+### Using SSH keys uploaded via iTunes file sharing
+
+You may also use iTunes file sharing function to upload your SSH private key with the name `ssh_key` to the document root directory. The app will automatically use the keys for encryption and decryption.
 
 ## Setting up PGP key 
 
@@ -62,7 +67,7 @@ $ gpg --export -a D4763C61               # copy to the app
 $ gpg --export-secret-keys -a D4763C61   # copy to the app
 ```
 
-### Using keys uploaded via iTunes file sharing
+### Using PGP keys uploaded via iTunes file sharing
 
 You may also use iTunes file sharing function to upload your keys with names `gpg_key.pub` and `gpg_key` to the document root directory. The app will automatically use the keys for encryption and decryption.
 
