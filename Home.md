@@ -17,6 +17,9 @@ Welcome to the Pass for iOS wiki!
 - [Two-factor authentication support](#two-factor-authentication-support)
   * [OTPAuth Uri](#otpauth-uri)
   * [Inserting new TOTP/HOTP entries](#inserting-new-totp-hotp-entries)
+- [Use the Pass extension to fill in Safari and apps](#use-the-pass-extension-to-fill-in-safari-and-apps)
+  * [Setup the Pass extension](#setup-the-pass-extension)
+  * [Use the Pass extension](#use-the-pass-extension)
 
 <hr>
 
