@@ -13,9 +13,9 @@
 If you want to run Pass for iOS on your real devices, here are a few more steps.
 
 1. Xcode project configuration
-    - Select the `pass` target. First, under the "General" tab, change the Bundle Identifier to something like `com.yourdomain.passforios` ("com.yourdomain" is just an example), check "Automatically manage signing", and select your Team. Then, under the "Capabilities" tab, check your group under "App Groups", uncheck the original one. 
-    - Select the `passExtension` target. First, under the "General" tab, change the Bundle Identifier to `com.yourdomain.passforios.extension`, check "Automatically manage signing", and select your Team. Then, under the "Capabilities" tab, check your group under "App Groups", uncheck the original one.
-    - Select the `passKit` target. First, under the "General" tab, change the Bundle Identifier to `com.yourdomain.passforios.passKit`.
+    - Select the `pass` project. Under the "Build Settings" tab, change the "Product Bundle Identifier" to `com.yourdomain.passforios`. The bundle identifier for all targets (e.g., pass, passExtension, passKit) will be update automatically.
+    - Select the `pass` target. First, under the "General" tab, check "Automatically manage signing", and select your Team. Then, under the "Capabilities" tab, check your group under "App Groups", uncheck the original one. 
+    - Select the `passExtension` target. First, under the "General" tab, check "Automatically manage signing", and select your Team. Then, under the "Capabilities" tab, check your group under "App Groups", uncheck the original one.
 
 2. Modify the codes
     - Modify `passKit/Helpers/Globals.swift`, change the `bundleIdentifier` variable to `com.yourdomain.passforios`.
