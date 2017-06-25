@@ -40,7 +40,7 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 
 ### Using SSH keys uploaded via iTunes file sharing
 
-You may also use iTunes file sharing function to upload your SSH private key with the name `ssh_key` to the document root directory. The app will automatically use the keys for encryption and decryption.
+You may also use iTunes file sharing function to upload your SSH private key with the name `ssh_key` to the document root directory. Then, click "Settings->PGP Key->iTunes File Sharing" to import your keys. Your uploaded files will be imported and removed from the document root directory.
 
 ## Setting up PGP key 
 
@@ -69,7 +69,7 @@ $ gpg --export-secret-keys -a D4763C61   # copy to the app
 
 ### Using PGP keys uploaded via iTunes file sharing
 
-You may also use iTunes file sharing function to upload your keys with names `gpg_key.pub` and `gpg_key` to the document root directory. The app will automatically use the keys for encryption and decryption.
+You may also use iTunes file sharing function to upload your keys with names `gpg_key.pub` and `gpg_key` to the document root directory. Then, click "Settings->PGP Key->iTunes File Sharing" to import your keys. Your uploaded files will be imported and removed from the document root directory.
 
 ## Synchronizing your password store
 
@@ -93,3 +93,21 @@ otpauth://totp/Example:alice@google.com?secret=JBSWY3DPEHPK3PXP&issuer=Example
 ## Inserting new TOTP/HOTP entries
 
 To insert a new TOTP/HOTP entry via Pass for iOS, you could scan the QR code of OTPAuth URL or manually type the OTPAuth URL.
+
+# Use the Pass extension to fill in Safari and apps
+
+Basically, our app works in the same way as the [1Password extension](https://support.1password.com/1password-extension-ios/).
+
+## Setup the Pass extension
+
+- Open Safari/Chrome and tap the Share icon.
+- Swipe left on the bottom row of icons and tap More. 
+- Turn on Pass. Move Pass to the top of the list, if you like.
+
+## Use the Pass extension
+
+**Safari/Chrome**
+Visit the web page where you want to use the Pass extension to fill in your username and password. Tap the Share icon, select Pass, and then select the correct entry.
+
+**Supported apps**
+In the login page of a supported app, your will see a 1Password icon <img src="https://i.1pw.ca/media/buttons-and-icons/ios-extension-icon.png" width="15"> or a LastPass icon (what icon you will see depends on developers of the app). Click the icon and select Pass.
