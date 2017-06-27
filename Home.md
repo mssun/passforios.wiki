@@ -99,7 +99,13 @@ To insert a new TOTP/HOTP entry via Pass for iOS, you could scan the QR code of 
 
 # Use the Pass extension to fill in Safari and apps
 
-Basically, our app works in the same way as the [1Password extension](https://support.1password.com/1password-extension-ios/).
+Basically, our app works in the same way as the [1Password extension](https://support.1password.com/1password-extension-ios/). And we are also trying to be compatible with [Browserpass](https://github.com/dannyvankooten/browserpass). To make sure that your passwords could be filled automatically, the first line of your file should be your password, and your file must have a line starting with `username:` or `Username:` or `login:`, followed by your username. For example
+
+```
+$ pass website.com
+your-super-secret-password
+username: johndoe
+```
 
 ## Setup the Pass extension
 
