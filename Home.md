@@ -53,8 +53,10 @@ There are various ways to set up PGP keys.
 
 ### Downloading from URL
 
-First, upload your keys to a temporary server. Make sure the uploaded key can be accessed by https connection (e.g., test via `wget`). Then, fill in URLs for your public and private keys, tap "Save" and fill in your passphrase. Finally, remember to remove the key from the server. Here goes one quick example:
+Make sure that your keys can be accessed by https connection (e.g., test via `wget`). Then, fill in URLs for your public and private keys, tap "Save" and fill in your passphrase. 
 
+- **[More secure]** A wonderful script that allows to transfer public/private keys from a server to Pass for iOS over https: [goerz/gpg-serve-key](https://github.com/goerz/gpg-serve-key)
+- One quick example for uploading your keys to a temporary server manually. Remember to remove the keys from the server in time.
 ```
 $ gpg --export -a D4763C61 > key.pub
 $ gpg --export-secret-keys -a D4763C61 > key
