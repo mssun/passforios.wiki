@@ -80,7 +80,7 @@ You may also use iTunes file sharing function to upload your keys with names `gp
 
 ## Synchronizing your password store
 
-Go to the "Passwords" tab in Pass for iOS, pull down to sync your passwords with the remote git (`git pull`).
+Go to the "Passwords" tab in Pass for iOS, pull down to sync your passwords with the remote git (`git pull` and `git push`).
 
 # Two-factor authentication support
 
