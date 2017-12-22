@@ -47,6 +47,10 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 
 You may also use iTunes file sharing function to upload your SSH private key with the name `ssh_key` to the document root directory. Then, click "Settings->PGP Key->iTunes File Sharing" to import your keys. Your uploaded files will be imported and removed from the document root directory.
 
+### Remarks
+
+Pass supports push/push from/to the master branch. We don't support password-store stored in non-master branches yet.
+
 ## Setting up PGP key 
 
 There are various ways to set up PGP keys.
