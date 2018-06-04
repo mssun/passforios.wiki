@@ -19,3 +19,9 @@ If you want to run Pass for iOS on your real devices, here are a few more steps.
 
 2. Modify the codes
     - Modify `passKit/Helpers/Globals.swift`, change the `bundleIdentifier` variable to `com.yourdomain.passforios`.
+
+# Some issues you may experience when building from the scratch
+
+1. Swift version was too new?
+Update Xcode or solved with the little helper swiftenv, setting the swift version of this project to 4.1
+2. Don't forget to install dependencies using homebrew or macports.
