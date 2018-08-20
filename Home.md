@@ -128,3 +128,7 @@ Visit the web page where you want to use the Pass extension to fill in your user
 
 **Supported apps**
 In the login page of a supported app, your will see a 1Password icon <img src="https://i.1pw.ca/media/buttons-and-icons/ios-extension-icon.png" width="15"> or a LastPass icon (what icon you will see depends on developers of the app). Click the icon and select Pass.
+
+# F&Q about Pass Settings
+
+Note that not all key algorithms are supported by the upstream packages we use. Here goes a list of [Supported/Unsupported Key Algorithms](Supported/Unsupported Key Algorithms).
