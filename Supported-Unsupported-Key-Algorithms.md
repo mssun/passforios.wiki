@@ -17,11 +17,3 @@ Please feel free to edit this page. :-)
 
 ## Unsupported ones
 - ed25519
-
-## Other tips
-
-# Other questions
-## 2FA
-You can use personal access tokens: https://blog.github.com/2013-05-16-personal-api-tokens/
-
-Related issue: https://github.com/mssun/passforios/issues/206
