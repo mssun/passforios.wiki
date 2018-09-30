@@ -6,9 +6,11 @@ Feel free to edit this page or fire issues about your suggestions/experiences.
 
 ## Supported ones
 - RSA2048
+- ...
 
 ## Unsupported ones
 - ED25519
+- ...
 
 ## Other tips
 
@@ -25,6 +27,8 @@ Related issues:
 
 ## Supported ones
 - RSA4096
+- ...
 
 ## Unsupported ones
 - ED25519
+- ...
