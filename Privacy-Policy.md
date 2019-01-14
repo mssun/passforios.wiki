@@ -1,1 +1,1 @@
-We (Pass for iOS) don’t store and share your data, period.
+We (Pass for iOS) do not collect, store, and share your data, period.
