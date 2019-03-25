@@ -46,8 +46,7 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 
 ### Importing ASCII-armor encrypted SSH key
 
-Adding SSH key in ASCII armored format is supported. Use something like `cat ~/.ssh/id_rsa` to get the key in this specific format. You could also [convert your ASCII-armored keys to a single or multiple QR codes](https://github.com/yishilin14/asc-key-to-qr-code-gif), and scan them using Pass for iOS.
-
+Adding SSH key in ASCII armored format is supported. Use something like `cat ~/.ssh/id_rsa` to get the key in this specific format.
 
 ### Using SSH keys uploaded via iTunes file sharing
 
