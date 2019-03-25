@@ -8,11 +8,11 @@ Welcome to the Pass for iOS wiki!
   * [Setting up password repository](#setting-up-password-repository)
     + [HTTPS URL example](#https-url-example)
     + [SSH URL example](#ssh-url-example)
-    + [Importing ASCII-armor encrypted key](#importing-ascii-armor-encrypted-ssh-key)
+    + [Importing ASCII-armor encrypted SSH key](#importing-ascii-armor-encrypted-ssh-key)
     + [Using SSH keys uploaded via iTunes file sharing](#using-ssh-keys-uploaded-via-itunes-file-sharing)
   * [Setting up PGP key](#setting-up-pgp-key)
     + [Downloading from URL](#downloading-from-url)
-    + [Importing ASCII-armor encrypted key](#importing-ascii-armor-encrypted-key)
+    + [Importing ASCII-armor encrypted PGP key](#importing-ascii-armor-encrypted-pgp-key)
     + [Using PGP keys uploaded via iTunes file sharing](#using-pgp-keys-uploaded-via-itunes-file-sharing)
   * [Synchronizing your password store](#synchronizing-your-password-store)
 - [Two-factor authentication support](#two-factor-authentication-support)
@@ -44,7 +44,7 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 - Supported authentication Method: SSH Keys, Password (only for self-built Git server, but note that GitHub, GitLab, etc. don't support password authentication.)
 - Remarks: Username should be specified *both* in the "Git repository URL" field and in the "username" field
 
-### Importing ASCII-armor encrypted key
+### Importing ASCII-armor encrypted SSH key
 
 Adding SSH key in ASCII armored format is supported. Use something like `cat ~/.ssh/id_rsa` to get the key in this specific format. You could also [convert your ASCII-armored keys to a single or multiple QR codes](https://github.com/yishilin14/asc-key-to-qr-code-gif), and scan them using Pass for iOS.
 
@@ -75,7 +75,7 @@ $ wget https://...yourtemporaryserver.../key    # make sure the key can be acces
 $ wget https://...yourtemporaryserver.../key.pub
 ```
 
-### Importing ASCII-armor encrypted key
+### Importing ASCII-armor encrypted PGP key
 
 Adding PGP key in ASCII armored format is supported. Here are some example codes to generate the ASCII-armored key. You could just copy and paste your keys. You could also [convert your ASCII-armored keys to a single or multiple QR codes](https://github.com/yishilin14/asc-key-to-qr-code-gif), and scan them using Pass for iOS.
 
