@@ -8,6 +8,7 @@ Welcome to the Pass for iOS wiki!
   * [Setting up password repository](#setting-up-password-repository)
     + [HTTPS URL example](#https-url-example)
     + [SSH URL example](#ssh-url-example)
+    + [Importing ASCII-armor encrypted key](#importing-ascii-armor-encrypted-ssh-key)
     + [Using SSH keys uploaded via iTunes file sharing](#using-ssh-keys-uploaded-via-itunes-file-sharing)
   * [Setting up PGP key](#setting-up-pgp-key)
     + [Downloading from URL](#downloading-from-url)
@@ -42,6 +43,11 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 - Username: `git`
 - Supported authentication Method: SSH Keys, Password (only for self-built Git server, but note that GitHub, GitLab, etc. don't support password authentication.)
 - Remarks: Username should be specified *both* in the "Git repository URL" field and in the "username" field
+
+### Importing ASCII-armor encrypted key
+
+Adding SSH key in ASCII armored format is supported. Use something like `cat ~/.ssh/id_rsa` to get the key in this specific format. You could also [convert your ASCII-armored keys to a single or multiple QR codes](https://github.com/yishilin14/asc-key-to-qr-code-gif), and scan them using Pass for iOS.
+
 
 ### Using SSH keys uploaded via iTunes file sharing
 
