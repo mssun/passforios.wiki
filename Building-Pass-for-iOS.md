@@ -8,6 +8,10 @@
 4. Open `.xcworkspace` file in Xcode.
 5. Build & Run.
 
+**IMPORTANT NOTES**
+- If you are using pod v1.5.3, you should be fine now.
+- Latest versions of pod seem to be buggy (e.g., [CocoaPods/CocoaPods#8664](https://github.com/CocoaPods/CocoaPods/issues/8664)). If your pod version is >=1.6.0 and your build is broken (e.g., crash immediately), you have to "manually add in the ObjectivePGP.framework into the target's General settings in Xcode and that would work" [#247 (comment)](https://github.com/mssun/passforios/issues/247#issue-414853551).
+
 # Run on real devices
 
 If you want to run Pass for iOS on your real devices, here are a few more steps.
