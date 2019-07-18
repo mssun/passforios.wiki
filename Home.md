@@ -15,6 +15,8 @@ Welcome to the Pass for iOS wiki!
     + [Importing ASCII-armor encrypted PGP key](#importing-ascii-armor-encrypted-pgp-key)
     + [Using PGP keys uploaded via iTunes file sharing](#using-pgp-keys-uploaded-via-itunes-file-sharing)
   * [Synchronizing your password store](#synchronizing-your-password-store)
+- [Data organization](#data-organization)
+  * [YAML support](#yaml-support)
 - [Two-factor authentication support](#two-factor-authentication-support)
   * [OTPAuth Uri](#otpauth-uri)
   * [Inserting new TOTP/HOTP entries](#inserting-new-totp-hotp-entries)
@@ -90,6 +92,35 @@ You may also use iTunes file sharing function to upload your keys with names `gp
 ## Synchronizing your password store
 
 Go to the "Passwords" tab in Pass for iOS, pull down to sync your passwords with the remote git (`git pull` and `git push`).
+
+# Data organization
+
+> "The password store does not impose any particular schema or type of organization of your data, as it is simply a flat text file, which can contain arbitrary data." From [https://www.passwordstore.org/](https://www.passwordstore.org/)
+
+## YAML support
+
+Pass provides YAML support. After removing the password line from the beginning of a file, the remaining lines are initially interpreted by the new YAML parser. In case it fails, the former implementation for "key: value" pairs is used.
+
+An example data organization is as follows. 
+
+```
+1234abcd
+url: https://test.test
+login: test
+e-mail: test@test.test
+comment: |-
+ this is a comment
+ that covers
+ multiple
+ lines
+notes:
+ some
+ notes
+```
+
+Pass displays the above entry as follows.
+
+![](https://user-images.githubusercontent.com/16365760/36681907-26eac9ce-1b1a-11e8-80ff-49dcccea1717.png)
 
 # Two-factor authentication support
 
