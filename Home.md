@@ -99,28 +99,17 @@ Go to the "Passwords" tab in Pass for iOS, pull down to sync your passwords with
 
 ## YAML support
 
-Pass provides YAML support. After removing the password line from the beginning of a file, the remaining lines are initially interpreted by the new YAML parser. In case it fails, the former implementation for "key: value" pairs is used.
-
-An example data organization is as follows. 
+Pass supports the YAML syntax |- and |> for multiline fields (respecting and not respecting new lines). For example:
 
 ```
-1234abcd
-url: https://test.test
-login: test
-e-mail: test@test.test
-comment: |-
- this is a comment
- that covers
- multiple
- lines
-notes:
- some
- notes
+password_line
+notes: |-
+  line one
+  line two
+notes2: |>
+  field1
+  field2
 ```
-
-Pass displays the above entry as follows.
-
-![](https://user-images.githubusercontent.com/16365760/36681907-26eac9ce-1b1a-11e8-80ff-49dcccea1717.png)
 
 # Two-factor authentication support
 
