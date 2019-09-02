@@ -43,10 +43,6 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 
 Execute `cat ~/.ssh/id_rsa` or equivalence to get the ASCII-armored SSH key. Then, use one of the provided methods to import the key.
 
-### Remarks
-
-Pass supports push/push from/to the master branch. We don't support password-store stored in non-master branches yet.
-
 ## Setting up PGP key 
 
 There are various ways to set up PGP keys.
