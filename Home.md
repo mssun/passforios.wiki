@@ -9,11 +9,9 @@ Welcome to the Pass for iOS wiki!
     + [HTTPS URL example](#https-url-example)
     + [SSH URL example](#ssh-url-example)
     + [Importing ASCII-armor encrypted SSH key](#importing-ascii-armor-encrypted-ssh-key)
-    + [Using SSH keys uploaded via iTunes file sharing](#using-ssh-keys-uploaded-via-itunes-file-sharing)
   * [Setting up PGP key](#setting-up-pgp-key)
     + [Downloading from URL](#downloading-from-url)
     + [Importing ASCII-armor encrypted PGP key](#importing-ascii-armor-encrypted-pgp-key)
-    + [Using PGP keys uploaded via iTunes file sharing](#using-pgp-keys-uploaded-via-itunes-file-sharing)
   * [Synchronizing your password store](#synchronizing-your-password-store)
 - [Data organization](#data-organization)
   * [YAML-like multiline field support](#yaml-like-multiline-field-support)
@@ -35,7 +33,7 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 ### HTTPS URL example
 - Git repository URL: `https://gitlab.com/passforios-demo/demo.git`
 - Username: `passforios-demo`
-- Supported authentication Method: Password, SSH Keys
+- Supported authentication Method: Password
 - Remarks: `https` is a must
 
 ### SSH URL example
@@ -46,13 +44,9 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 - Supported authentication Method: SSH Keys, Password (only for self-built Git server, but note that GitHub, GitLab, etc. don't support password authentication.)
 - Remarks: Username should be specified *both* in the "Git repository URL" field and in the "username" field
 
-### Importing ASCII-armor encrypted SSH key
+### Importing SSH key
 
-Adding SSH key in ASCII armored format is supported. Use something like `cat ~/.ssh/id_rsa` to get the key in this specific format.
-
-### Using SSH keys uploaded via iTunes file sharing
-
-You may also use iTunes file sharing function to upload your SSH private key with the name `ssh_key` to the document root directory. Then, click "Settings->PGP Key->iTunes File Sharing" to import your keys. Your uploaded files will be imported and removed from the document root directory.
+Execute `cat ~/.ssh/id_rsa` or equivalence to get the ASCII-armored SSH key. Then, use one of the provided methods to import the key.
 
 ### Remarks
 
