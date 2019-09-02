@@ -16,7 +16,7 @@ Welcome to the Pass for iOS wiki!
     + [Using PGP keys uploaded via iTunes file sharing](#using-pgp-keys-uploaded-via-itunes-file-sharing)
   * [Synchronizing your password store](#synchronizing-your-password-store)
 - [Data organization](#data-organization)
-  * [YAML support](#yaml-support)
+  * [YAML-like multiline field support](#yaml-like-multiline-field-support)
 - [Two-factor authentication support](#two-factor-authentication-support)
   * [OTPAuth Uri](#otpauth-uri)
   * [Inserting new TOTP/HOTP entries](#inserting-new-totp-hotp-entries)
@@ -97,16 +97,16 @@ Go to the "Passwords" tab in Pass for iOS, pull down to sync your passwords with
 
 > "The password store does not impose any particular schema or type of organization of your data, as it is simply a flat text file, which can contain arbitrary data." From [https://www.passwordstore.org/](https://www.passwordstore.org/)
 
-## YAML support
+## YAML-like multiline field support
 
-Pass supports the YAML syntax |- and |> for multiline fields (respecting and not respecting new lines). For example:
+Pass supports the YAML-like multiline fields syntax `|` and `>` (respecting and not respecting new lines). For example:
 
 ```
 password_line
-notes: |-
+notes_with_new_lines: |
   line one
   line two
-notes2: |>
+notes_without_new_lines: >
   field1
   field2
 ```
