@@ -6,12 +6,7 @@ Welcome to the Pass for iOS wiki!
 
 - [Quick-start guide for Pass for iOS](#quick-start-guide-for-pass-for-ios)
   * [Setting up password repository](#setting-up-password-repository)
-    + [HTTPS URL example](#https-url-example)
-    + [SSH URL example](#ssh-url-example)
-    + [Importing ASCII-armor encrypted SSH key](#importing-ascii-armor-encrypted-ssh-key)
   * [Setting up PGP key](#setting-up-pgp-key)
-    + [Downloading from URL](#downloading-from-url)
-    + [Importing ASCII-armor encrypted PGP key](#importing-ascii-armor-encrypted-pgp-key)
   * [Synchronizing your password store](#synchronizing-your-password-store)
 - [Data organization](#data-organization)
   * [YAML-like multiline field support](#yaml-like-multiline-field-support)
