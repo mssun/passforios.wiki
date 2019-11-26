@@ -6,10 +6,11 @@ Feel free to edit this page or fire issues about your suggestions/experiences.
 
 ## Supported ones
 - RSA2048
+- ECDSA
+- ED25519
 - ...
 
 ## Unsupported ones
-- ED25519
 - ...
 
 ## Other tips
