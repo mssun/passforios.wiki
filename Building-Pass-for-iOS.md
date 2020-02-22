@@ -24,6 +24,11 @@ If you want to run Pass for iOS on your real devices, here are a few more steps.
 2. Modify the codes
     - Modify `passKit/Helpers/Globals.swift`, change the `bundleIdentifier` variable to `com.yourdomain.passforios`.
 
+Or you can execute to replace all occurances:
+```
+sed -i '' 's/me\.mssun\.passforios/youdomainname\.passforios/g' passExtension/passExtension.entitlements passAutoFillExtension/passAutoFillExtension.entitlements pass.xcodeproj/project.pbxproj passKit/Helpers/Globals.swift
+```
+
 # Some issues you may experience when building from the scratch
 
 1. Swift version was too new?
