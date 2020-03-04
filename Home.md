@@ -41,7 +41,12 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 
 ### Importing SSH key
 
-Execute `cat ~/.ssh/id_rsa` or equivalence to get the ASCII-armored SSH key. Then, use one of the provided methods to import the key.
+Execute the following codes or equivalence to get the ASCII-armored key.
+```
+cat ~/.ssh/id_rsa
+```
+
+Then, use one of the provided methods to import the key. See [Setting up PGP key](#setting-up-pgp-key) for more information.
 
 ## Setting up PGP key 
 
@@ -61,18 +66,22 @@ $ wget https://...yourtemporaryserver.../key    # make sure the key can be acces
 $ wget https://...yourtemporaryserver.../key.pub
 ```
 
-### Importing ASCII-armor encrypted PGP key
+### Importing ASCII-armored keys
 
-Adding PGP key in ASCII armored format is supported. Here are some example codes to generate the ASCII-armored key. You could just copy and paste your keys. You could also [convert your ASCII-armored keys to a single or multiple QR codes](https://github.com/yishilin14/asc-key-to-qr-code-gif), and scan them using Pass for iOS.
+Execute the following codes or equivalence to get the ASCII-armored key. Copy and paste ASCII-armored keys to the app. Or, convert your ASCII-armored keys to QR codes and scan them using Pass for iOS (a handy script: [yishilin14/asc-key-to-qr-code-gif](https://github.com/yishilin14/asc-key-to-qr-code-gif)).
 
 ```
-$ gpg --export -a D4763C61               # copy to the app
-$ gpg --export-secret-keys -a D4763C61   # copy to the app
+$ gpg --export -a D4763C61
+$ gpg --export-secret-keys -a D4763C61
 ```
 
-### Using PGP keys uploaded via iTunes file sharing
+### Load from Files
 
-You may also use iTunes file sharing function to upload your keys with names `gpg_key.pub` and `gpg_key` to the document root directory. Then, click "Settings->PGP Key->iTunes File Sharing" to import your keys. Your uploaded files will be imported and removed from the document root directory.
+Put your ASCII-armored keys somewhere (e.g., iCloud Drive, iPhone, and other cloud storage provides) and load them from Files. Just make sure you can see your keys in the [Files app](https://support.apple.com/en-us/HT206481).
+
+### Using the iTunes File Sharing function
+
+Use the [iTunes File Sharing](https://support.apple.com/en-us/HT201301) function to upload your keys with specific names (see "Tips" prompted in the App) to the document root directory. Then, click "Settings->PGP Key->iTunes File Sharing" to import your keys. Your uploaded files will be imported and removed from the document root directory.
 
 ## Synchronizing your password store
 
