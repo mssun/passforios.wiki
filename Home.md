@@ -8,6 +8,7 @@ Welcome to the Pass for iOS wiki!
   * [Setting up password repository](#setting-up-password-repository)
   * [Setting up PGP key](#setting-up-pgp-key)
   * [Synchronizing your password store](#synchronizing-your-password-store)
+  * [Importing keys](#importing-keys)
 - [Data organization](#data-organization)
   * [YAML-like multiline field support](#yaml-like-multiline-field-support)
 - [Two-factor authentication support](#two-factor-authentication-support)
@@ -43,14 +44,22 @@ Before using Pass for iOS, please make sure that you have your "password store" 
 
 Execute the following codes or equivalence to get the ASCII-armored key.
 ```
-cat ~/.ssh/id_rsa
+$ cat ~/.ssh/id_rsa
 ```
 
-Then, use one of the provided methods to import the key. See [Setting up PGP key](#setting-up-pgp-key) for more information.
+Choose one of the provided methods described in [Importing keys](#importing-keys) to import the key.
 
 ## Setting up PGP key 
 
-There are various ways to set up PGP keys.
+Execute the following codes or equivalence to get ASCII-armored keys.
+```
+$ gpg --export -a D4763C61 > key.pub
+$ gpg --export-secret-keys -a D4763C61 > key
+```
+
+Choose one of the provided methods described in [Importing keys](#importing-keys) to import the key.
+
+## Importing keys
 
 ### Downloading from URL
 
@@ -59,29 +68,24 @@ Make sure that your keys can be accessed by https connection (e.g., test via `wg
 - **[More secure]** A wonderful script that allows to transfer public/private keys from a server to Pass for iOS over https: [goerz/gpg-serve-key](https://github.com/goerz/gpg-serve-key)
 - One quick example for uploading your keys to a temporary server manually. Remember to remove the keys from the server in time.
 ```
-$ gpg --export -a D4763C61 > key.pub
-$ gpg --export-secret-keys -a D4763C61 > key
-$ scp key.pub key yourtemporaryserver
-$ wget https://...yourtemporaryserver.../key    # make sure the key can be accessed by https connection
-$ wget https://...yourtemporaryserver.../key.pub
+$ scp key_local key_server yourtemporaryserver
+$ wget https://...yourtemporaryserver.../key_server    # make sure the key can be accessed by https connection
 ```
 
 ### Importing ASCII-armored keys
 
-Execute the following codes or equivalence to get the ASCII-armored key. Copy and paste ASCII-armored keys to the app. Or, convert your ASCII-armored keys to QR codes and scan them using Pass for iOS (a handy script: [yishilin14/asc-key-to-qr-code-gif](https://github.com/yishilin14/asc-key-to-qr-code-gif)).
+There are two options.
 
-```
-$ gpg --export -a D4763C61
-$ gpg --export-secret-keys -a D4763C61
-```
+- Copy and paste ASCII-armored keys to the app.
+- Convert your ASCII-armored keys to QR codes and scan them using Pass for iOS (a handy script: [yishilin14/asc-key-to-qr-code-gif](https://github.com/yishilin14/asc-key-to-qr-code-gif)).
 
 ### Load from Files
 
-Put your ASCII-armored keys somewhere (e.g., iCloud Drive, iPhone, and other cloud storage provides) and load them from Files. Just make sure you can see your keys in the [Files app](https://support.apple.com/en-us/HT206481).
+Load ASCII-armored keys from Files (e.g., iCloud Drive, iPhone, iPad, or other cloud storage provides).
 
 ### Using the iTunes File Sharing function
 
-Use the [iTunes File Sharing](https://support.apple.com/en-us/HT201301) function to upload your keys with specific names (see "Tips" prompted in the App) to the document root directory. Then, click "Settings->PGP Key->iTunes File Sharing" to import your keys. Your uploaded files will be imported and removed from the document root directory.
+Use the [iTunes File Sharing](https://support.apple.com/en-us/HT201301) function to upload your keys to the document root directory with **specific** names shown in "Tips" prompted in the App. Then, click "Settings->PGP Key->iTunes File Sharing" to complete. Your uploaded files will be cleared from the document root directory for security.
 
 ## Synchronizing your password store
 
