@@ -1,4 +1,3 @@
-#+title: setting up pass-for-ios using gpg-serve-key using https on a local network
 * intro
 
 if you use [[https://www.passwordstore.org/][pass]] to securely store your passwords, and have them backed
